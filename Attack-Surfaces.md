@@ -12,4 +12,5 @@ Adversary: Outsider, Active, Unlimited power.
 * To mitigate the simple but effective shoulder surfer attack, our password input is hidden, that is, there is no output on the user screen. While this does not achieve a 100% efficacy, it ads an extra layer so it is more difficult to perform this attack.
 * Regarding a possible fake application through a phising attack, there is not a design protection against it, since we do not implement an application authenticity check for API calls everyone could fake the app and make it behave the same. That is a future upgrade given more time.
 * SQL injection cannot be used against our implementation since we are using MongoDB, a non SQL database.
+* To bruteforce the credentials first access to the AWS instance might be gained, since the only way to log into the instance is through ssh, first RSA private key has to be bruteforced or obtained by installing malware on admin computer. While the first is infeasible, the second one can be feasible. However, as credentials are not plaintext stored, they might be bruteforced. So security in layers solves our problem.
 
