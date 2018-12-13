@@ -15,3 +15,13 @@ Adversary: Outsider, Active, Unlimited power.
 * To bruteforce the credentials first access to the AWS instance might be gained, since the only way to log into the instance is through ssh, first RSA private key has to be bruteforced or obtained by installing malware on admin computer. While the first is infeasible, the second one can be feasible. However, as credentials are not plaintext stored, they might be bruteforced. So security in layers solves our problem.
 * A rainbow attack is blocked by the use of a high salt which will make it computationally infeasible for the majority of attackers, however the security could be improved by using an slow hash function as scrypt instead o bcrypt, which is the one used at the moment.
 * Finally, for social engineering methods or keylogging on client side, there is no protection implemented in this chat.
+
+***
+## Attack Surfaces Tree
+Asset: Server availability.
+Adversary: Outsider, Active, Unlimited power.
+
+## Design solutions
+* Ping of Death consists on sending a malformed or corrupted malicious ping to the server, for example a ping having size bigger than usual, since sending a ping packet larger than 65,535 bytes violates the Internet Protocol, attackers would generally send malformed packets in fragments. When the server attempts to reassemble the fragments and ends up with an oversized packet, memory overflow could occur and lead to various system problems including crash. To mitigate this attack two options can be taken, drop all ICMP messages or selectively block fragmented pings. However any of this aproaches has been implemented.
+* To solve ping flooding attacks, limiting the number of ping requests and the rate they can be accepted is a good solution. Also the ICMP messages dropping can be a good aproach. However any of this aproaches has been implemented.
+* Finally, thanks we are using AWS EC2, AWS Shield provides a sufficient protection against DDoS attacks.
