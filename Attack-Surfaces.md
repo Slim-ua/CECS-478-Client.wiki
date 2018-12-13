@@ -14,4 +14,4 @@ Adversary: Outsider, Active, Unlimited power.
 * SQL injection cannot be used against our implementation since we are using MongoDB, a non SQL database.
 * To bruteforce the credentials first access to the AWS instance might be gained, since the only way to log into the instance is through ssh, first RSA private key has to be bruteforced or obtained by installing malware on admin computer. While the first is infeasible, the second one can be feasible. However, as credentials are not plaintext stored, they might be bruteforced. So security in layers solves our problem.
 * A rainbow attack is blocked by the use of a high salt which will make it computationally infeasible for the majority of attackers, however the security could be improved by using an slow hash function as scrypt instead o bcrypt, which is the one used at the moment.
-
+* Finally, for social engineering methods or keylogging on client side, there is no protection implemented in this chat.
