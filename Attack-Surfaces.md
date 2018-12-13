@@ -25,3 +25,11 @@ Adversary: Outsider, Active, Unlimited power.
 * Ping of Death consists on sending a malformed or corrupted malicious ping to the server, for example a ping having size bigger than usual, since sending a ping packet larger than 65,535 bytes violates the Internet Protocol, attackers would generally send malformed packets in fragments. When the server attempts to reassemble the fragments and ends up with an oversized packet, memory overflow could occur and lead to various system problems including crash. To mitigate this attack two options can be taken, drop all ICMP messages or selectively block fragmented pings. However any of this aproaches has been implemented.
 * To solve ping flooding attacks, limiting the number of ping requests and the rate they can be accepted is a good solution. Also the ICMP messages dropping can be a good aproach. However any of this aproaches has been implemented.
 * Finally, thanks we are using AWS EC2, AWS Shield provides a sufficient protection against DDoS attacks.
+
+***
+## Attack Surfaces Tree
+Asset: User message.
+Adversary: Outsider, Active, Unlimited power.
+
+## Design solutions
+* If the user is connected to a compromised access point, since the messages are encrypted with AES256 when they come into the client and when they leave it, there attacker would have to bruteforce the message.
