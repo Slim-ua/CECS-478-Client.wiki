@@ -2,10 +2,14 @@ In this page we will explain the possible attack vectors our adversaries might t
 
 
 ***
-# Attack Surfaces Tree
+## Attack Surfaces Tree
 Asset: User login credentials.
 Adversary: Outsider, Active, Unlimited power.
 
 
-# Design Solutions
-To tackle the man in the middle vector, we implement a non ephemeral Elliptic Curve Diffie-Hellman solution, which thanks to RSA signature we can ensure that the public information exchanged by Diffie-Hellman is not compromised.
+## Design Solutions
+*To tackle the man in the middle vector, we implement a non ephemeral Elliptic Curve Diffie-Hellman solution, which thanks to RSA signature we can ensure that the public information exchanged by Diffie-Hellman is not compromised.
+*To mitigate the simple but effective shoulder surfer attack, our password input is hidden, that is, there is no output on the user screen. While this does not achieve a 100% efficacy, it ads an extra layer so it is more difficult to perform this attack.
+*Regarding a possible fake application through a phising attack, there is not a design protection against it, since we do not implement an application authenticity check for API calls everyone could fake the app and make it behave the same. That is a future upgrade given more time.
+*SQL injection cannot be used against our implementation since we are using MongoDB, a non SQL database.
+
