@@ -1,4 +1,4 @@
-In this page we will define our assets, stakeholders, adversaries and explain the possible attack vectors our adversaries might take to compromise our assets.
+In this page we will define our assets, stakeholders, adversaries and explain the possible attack vectors our adversaries might take to compromise our stakeholders assets.
 
 ***
 ## Assets
