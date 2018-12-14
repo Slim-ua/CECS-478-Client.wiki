@@ -4,7 +4,7 @@ In this page we will explain the possible attack vectors our adversaries might t
 ***
 ## Attack Surfaces Tree
 Asset: User login credentials.
-Adversary: Outsider, Active, Unlimited power.
+Adversary: Outsider, Active, Limited power.
 
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_1.png)
 
@@ -20,7 +20,7 @@ Adversary: Outsider, Active, Unlimited power.
 ***
 ## Attack Surfaces Tree
 Asset: Server availability.
-Adversary: Outsider, Active, Unlimited power.
+Adversary: Outsider, Active, unlimited power.
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_2.png)
 ## Design solutions
 * Ping of Death consists on sending a malformed or corrupted malicious ping to the server, for example a ping having size bigger than usual, since sending a ping packet larger than 65,535 bytes violates the Internet Protocol, attackers would generally send malformed packets in fragments. When the server attempts to reassemble the fragments and ends up with an oversized packet, memory overflow could occur and lead to various system problems including crash. To mitigate this attack two options can be taken, drop all ICMP messages or selectively block fragmented pings. However any of this aproaches has been implemented.
@@ -30,7 +30,7 @@ Adversary: Outsider, Active, Unlimited power.
 ***
 ## Attack Surfaces Tree
 Asset: User message.
-Adversary: Outsider, Active, Unlimited power.
+Adversary: Outsider, Active, Limited power.
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_3.png)
 ## Design solutions
 * If the user is connected to a compromised access point, since the messages are encrypted with AES256 when they come into the client and when they leave it, there attacker would have to bruteforce the message.
@@ -38,5 +38,5 @@ Adversary: Outsider, Active, Unlimited power.
 ***
 ## Attack Surfaces Tree
 Asset: User message.
-Adversary: Outsider, Active, Unlimited power.
+Adversary: Outsider, Active, Limited power.
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_4.png)
