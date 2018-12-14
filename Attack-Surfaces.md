@@ -34,9 +34,18 @@ Adversary: Outsider, Active, Limited power.
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_3.png)
 ## Design solutions
 * If the user is connected to a compromised access point, since the messages are encrypted with AES256 when they come into the client and when they leave it, there attacker would have to bruteforce the message.
+* Since our messages are over TLS and AES256 encrypted, a man in the middle would not see the messages plaintext.
+* There is no implementation to protect against this vector attack.
+* Regarding a possible fake application through a phising attack, there is not a design protection against it, since we do not implement an application authenticity check for API calls everyone could fake the app and make it behave the same. That is a future upgrade given more time.
+* SQL injection cannot be used against our implementation since we are using MongoDB, a non SQL database.
+* To bruteforce the messages, first access to the AWS instance might be gained, since the only way to log into the instance is through ssh, first RSA private key has to be bruteforced or obtained by installing malware on admin computer. While the first is infeasible, the second one can be feasible. However, as messages are AES256 encrypted, they might be bruteforced. So security in layers solves our problem. 
+* Finally, for keylogging on client side, there is no protection implemented in this chat.
 
 ***
 ## Attack Surfaces Tree
 Asset: User message.
 Adversary: Outsider, Active, Limited power.
 ![](https://github.com/Slim-ua/CECS-478-Client/blob/master/multimedia/Attack_Surface_4.png)
+
+
+* To tackle the man in the middle vector, we implement a non ephemeral Elliptic Curve Diffie-Hellman solution, which thanks to RSA signature we can ensure that the public information exchanged by Diffie-Hellman is not compromised. **However, due to a design flaw, RSA public keys are exchanged trhough the server, so there is not actual protection. To achieve it RSA public keys must be exchanged out of the band.**
