@@ -1,5 +1,44 @@
-In this page we will explain the possible attack vectors our adversaries might take to compromise our assets.
+In this page we will define our assets, stakeholders, adversaries and explain the possible attack vectors our adversaries might take to compromise our assets.
 
+***
+## Assets
+Our main assets are:
+* User login credentials which are username and password.
+* User messages exchanged on the app
+* Server availability
+
+***
+## Stakeholders
+Our stakeholders are:
+* Users of the chat
+* Server
+
+***
+## Adversaries
+We will define the following adversaries for each of our stakeholder assets.
+1. {User, Login credentials} 
+* Outsider.
+* Limited resources.
+* Active.
+An example could be a black hat hacker.
+
+2. {User, Messages}
+* Outsider.
+* Limited resources.
+* Active.
+An example could be a jealous boyfriend/girlfriend/non-binary-friend trying to read his partner conversations.
+
+3. {Server, Availability}
+* Outsider.
+* Unlimited resources.
+* Active.
+An example could be an organization who disagrees with application vision and wants to harm it.
+
+4. {User, Messages}
+* Insider.
+* Limited resources.
+* Active.
+An example could be a unsatisfied worker or an administrator trying to sell data to publicity agencies.
 
 ***
 ## Attack Surfaces Tree
